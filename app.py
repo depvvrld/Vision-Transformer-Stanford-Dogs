@@ -16,7 +16,6 @@ from PyQt6.QtWidgets import (
     QComboBox,
     QSpinBox,
     QDoubleSpinBox,
-    QCheckBox,
     QProgressBar,
     QPlainTextEdit,
     QTableWidget,
@@ -33,6 +32,12 @@ from data import prepare, read, load_manifest
 from engine import DEFAULT, RUNS, train_suite, evaluate_suite, predict, group_path, hardware
 from reports import history_plot, confusion_plot, export_report
 ROOT = Path(__file__).resolve().parent
+
+# Фиксированные параметры, которые не отображаются в интерфейсе.
+SPLIT_SEED = 42
+TRAIN_SEED = 42
+TRAIN_SCHEDULER = 'cosine'
+TRAIN_AMP = True
 STYLE = """
 QWidget {
     background: #f3f6fb;
@@ -335,13 +340,10 @@ class Window(QMainWindow):
         grid = QGridLayout()
         self.data_path = QLineEdit(str(ROOT / 'dataset'))
         self.manifest = QLineEdit(str(ROOT / 'workspace' / 'manifest.json'))
-        self.split_seed = spin(0, 999999, 42)
         grid.addWidget(label('Папка датасета'), 0, 0)
         grid.addLayout(line_picker(self.data_path, lambda: self.choose_dir(self.data_path)), 0, 1)
         grid.addWidget(label('Манифест JSON'), 1, 0)
         grid.addWidget(self.manifest, 1, 1)
-        grid.addWidget(label('Seed разбиения'), 2, 0)
-        grid.addWidget(self.split_seed, 2, 1)
         grid.setContentsMargins(18, 18, 18, 18)
         l.addWidget(card(grid))
         r = QHBoxLayout()
@@ -385,7 +387,6 @@ class Window(QMainWindow):
             ('batch', 'Batch size', spin(1, 128, 16)),
             ('lr', 'Learning rate', decimal(0.000001, 0.1, 0.0001)),
             ('workers', 'DataLoader workers', spin(0, 12, 2)),
-            ('seed', 'Seed обучения', spin(0, 999999, 42)),
             ('reset_interval', 'SPAM reset (шаги)', spin(2, 100000, 500)),
             ('warmup_steps', 'SPAM warmup (шаги)', spin(0, 99999, 150)),
             ('grace_steps', 'SPAM grace (шаги)', spin(1, 99999, 20)),
@@ -398,15 +399,11 @@ class Window(QMainWindow):
             g.addWidget(w, rr + 1, cc)
         self.device = QComboBox()
         self.device.addItems(['auto', 'cuda', 'cpu'])
-        self.scheduler = QComboBox()
-        self.scheduler.addItems(['cosine', 'none'])
-        self.amp = QCheckBox('BF16 на совместимой GPU')
-        self.amp.setChecked(True)
-        g.addWidget(label('Устройство'), 6, 0)
-        g.addWidget(self.device, 7, 0)
-        g.addWidget(label('Scheduler'), 6, 1)
-        g.addWidget(self.scheduler, 7, 1)
-        g.addWidget(self.amp, 7, 2)
+        # Девятое поле в сетке 3 × 3, без пустой строки.
+        g.addWidget(label('Устройство'), 4, 2)
+        g.addWidget(self.device, 5, 2)
+        for column in range(3):
+            g.setColumnStretch(column, 1)
         l.addWidget(card(g))
         self.hardware_label = label('Устройство проверяется при запуске.', 'muted')
         l.addWidget(self.hardware_label)
@@ -586,7 +583,7 @@ class Window(QMainWindow):
     def prepare_data(self):
         root = self.data_path.text()
         out = self.manifest.text()
-        seed = self.split_seed.value()
+        seed = SPLIT_SEED
         if (
             Path(out).exists()
             and QMessageBox.question(
@@ -608,7 +605,6 @@ class Window(QMainWindow):
         try:
             m = load_manifest(p)
             self.data_path.setText(m['root'])
-            self.split_seed.setValue(m['seed'])
             counts = m['counts']
             total = sum(counts.values())
             for k, v in self.counts.items():
@@ -633,8 +629,9 @@ class Window(QMainWindow):
             DEFAULT,
             **{k: w.value() for k, w in self.fields.items()},
             device=self.device.currentText(),
-            scheduler=self.scheduler.currentText(),
-            amp=self.amp.isChecked(),
+            seed=TRAIN_SEED,
+            scheduler=TRAIN_SCHEDULER,
+            amp=TRAIN_AMP,
         )
 
     def start_train(self):
@@ -647,8 +644,7 @@ class Window(QMainWindow):
             m = load_manifest(manifest)
             h = hardware(c)
             self.hardware_label.setText(
-                f"{h['name']} · PyTorch {h['torch']} · "
-                f"{('BF16' if h['bf16'] else 'FP32')}"
+                f"{h['name']} · PyTorch {h['torch']}"
             )
             self.active_group = group_path(out, m, c)
             if max(c['grace_steps'], c['warmup_steps']) >= c['reset_interval']:

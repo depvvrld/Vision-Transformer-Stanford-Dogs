@@ -15,7 +15,8 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import transforms as T
-from torchvision.models import vit_b_16, ViT_B_16_Weights
+from torchvision.models import ViT_B_16_Weights
+from model import VisionTransformer
 from sklearn.metrics import precision_recall_fscore_support, confusion_matrix
 
 from data import Dogs, dump, read, load_manifest
@@ -101,7 +102,12 @@ def transforms_for(train=False):
 
 
 def build_model(n, pretrained=False):
-    model = vit_b_16(weights=ViT_B_16_Weights.IMAGENET1K_V1 if pretrained else None)
+    # Создаём ViT вручную, сохраняя исходную структуру и имена параметров.
+    model = VisionTransformer(num_classes=1000)
+    if pretrained:
+        weights = ViT_B_16_Weights.IMAGENET1K_V1
+        model.load_state_dict(weights.get_state_dict(progress=True, check_hash=True), strict=True)
+    # Как и раньше, заменяем голову ImageNet на голову для пород собак.
     model.heads.head = nn.Linear(model.heads.head.in_features, n)
     return model
 
@@ -251,17 +257,28 @@ def train_suite(manifest, base, c, selected, log, progress, stop, update):
         seed_all(c['seed'])
         train = make_loader(m, 'train', c, d)
         val = make_loader(m, 'val', c, d)
-        opts = dict(lr=c['lr'], betas=tuple(c['betas']), eps=c['eps'])
-        optimizer = SPAM(
-            model.parameters(),
-            lr=0.00003,
-            density=1.0,
-            weight_decay=0.0001,
-            update_proj_gap=2000,
-            warmup_epoch=150,
-            grad_accu_steps=20,
-            threshold=5000
+        opts = dict(
+            lr=c['lr'],
+            betas=tuple(c['betas']),
+            eps=c['eps'],
+            weight_decay=c['weight_decay']
         )
+
+        if run == 'pre_spam':
+            optimizer = SPAM(
+                model.parameters(),
+                **opts,
+                density=1.0,
+                update_proj_gap=c['reset_interval'],
+                warmup_epoch=c['warmup_steps'],
+                grad_accu_steps=c['grace_steps'],
+                threshold=c['threshold']
+            )
+        else:
+            optimizer = torch.optim.Adam(
+                model.parameters(),
+                **opts
+            )
         scheduler = (
             torch.optim.lr_scheduler.CosineAnnealingLR(
                 optimizer,
