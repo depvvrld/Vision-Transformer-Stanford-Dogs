@@ -1,6 +1,6 @@
 # DogVision Lab 13 — классификация пород собак с ViT-B/16
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white) [PyQt6](https://img.shields.io/badge/PyQt6-6.8-41CD52?logo=qt&logoColor=white) ![CUDA](https://img.shields.io/badge/CUDA-12.4-76B900?logo=nvidia&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white) ![PyQt6](https://img.shields.io/badge/PyQt6-6.8-41CD52?logo=qt&logoColor=white) ![CUDA](https://img.shields.io/badge/CUDA-12.4-76B900?logo=nvidia&logoColor=white)
 
 Настольное приложение на Python и PyQt6 для подготовки Stanford Dogs Dataset, обучения, сравнения и тестирования моделей классификации 120 пород собак.
 
