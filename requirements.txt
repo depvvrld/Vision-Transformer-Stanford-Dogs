@@ -4,3 +4,7 @@ numpy>=1.26,<3
 scikit-learn>=1.5,<2
 Pillow>=10.4,<13
 kagglehub>=0.3,<1
+pytorch-optimizer>=3.5.1,<5
+
+# torch==2.6.0 and torchvision==0.21.0 are installed separately
+# with the CUDA-specific PyTorch index URL shown in README.md.
