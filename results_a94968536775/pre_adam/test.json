@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.9044980443285529,
+  "precision": 0.9098140742789492,
+  "recall": 0.9014372994631508,
+  "f1": 0.9014818716457704,
+  "loss": 0.3624847292744663,
+  "test_count": 3068,
+  "best_epoch": 3,
+  "best_val_accuracy": 0.9198174706649282,
+  "test_hardware": {
+    "device": "cuda",
+    "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "os": "Windows-10-10.0.19045-SP0",
+    "bf16": true
+  }
+}

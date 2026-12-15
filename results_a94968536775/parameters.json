@@ -1,0 +1,614 @@
+{
+  "config": {
+    "epochs": 30,
+    "batch": 32,
+    "lr": 3e-05,
+    "workers": 4,
+    "seed": 42,
+    "device": "auto",
+    "amp": true,
+    "scheduler": "cosine",
+    "reset_interval": 2000,
+    "warmup_steps": 150,
+    "grace_steps": 20,
+    "threshold": 5000.0,
+    "image_size": 224,
+    "loss": "CrossEntropyLoss",
+    "architecture": "ViT-B/16",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-06,
+    "weight_decay": 0.0,
+    "min_lr_ratio": 0.1
+  },
+  "hardware": {
+    "device": "cuda",
+    "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "os": "Windows-10-10.0.19045-SP0",
+    "bf16": true
+  },
+  "manifest_id": "f1d229a0355a8d34a7eb93665bdc9c8b7e707fe62bfc59d8386caa835d8bbcf1",
+  "counts": {
+    "train": 14318,
+    "val": 3068,
+    "test": 3068
+  },
+  "classes": [
+    "Chihuahua",
+    "Japanese_spaniel",
+    "Maltese_dog",
+    "Pekinese",
+    "Shih-Tzu",
+    "Blenheim_spaniel",
+    "papillon",
+    "toy_terrier",
+    "Rhodesian_ridgeback",
+    "Afghan_hound",
+    "basset",
+    "beagle",
+    "bloodhound",
+    "bluetick",
+    "black-and-tan_coonhound",
+    "Walker_hound",
+    "English_foxhound",
+    "redbone",
+    "borzoi",
+    "Irish_wolfhound",
+    "Italian_greyhound",
+    "whippet",
+    "Ibizan_hound",
+    "Norwegian_elkhound",
+    "otterhound",
+    "Saluki",
+    "Scottish_deerhound",
+    "Weimaraner",
+    "Staffordshire_bullterrier",
+    "American_Staffordshire_terrier",
+    "Bedlington_terrier",
+    "Border_terrier",
+    "Kerry_blue_terrier",
+    "Irish_terrier",
+    "Norfolk_terrier",
+    "Norwich_terrier",
+    "Yorkshire_terrier",
+    "wire-haired_fox_terrier",
+    "Lakeland_terrier",
+    "Sealyham_terrier",
+    "Airedale",
+    "cairn",
+    "Australian_terrier",
+    "Dandie_Dinmont",
+    "Boston_bull",
+    "miniature_schnauzer",
+    "giant_schnauzer",
+    "standard_schnauzer",
+    "Scotch_terrier",
+    "Tibetan_terrier",
+    "silky_terrier",
+    "soft-coated_wheaten_terrier",
+    "West_Highland_white_terrier",
+    "Lhasa",
+    "flat-coated_retriever",
+    "curly-coated_retriever",
+    "golden_retriever",
+    "Labrador_retriever",
+    "Chesapeake_Bay_retriever",
+    "German_short-haired_pointer",
+    "vizsla",
+    "English_setter",
+    "Irish_setter",
+    "Gordon_setter",
+    "Brittany_spaniel",
+    "clumber",
+    "English_springer",
+    "Welsh_springer_spaniel",
+    "cocker_spaniel",
+    "Sussex_spaniel",
+    "Irish_water_spaniel",
+    "kuvasz",
+    "schipperke",
+    "groenendael",
+    "malinois",
+    "briard",
+    "kelpie",
+    "komondor",
+    "Old_English_sheepdog",
+    "Shetland_sheepdog",
+    "collie",
+    "Border_collie",
+    "Bouvier_des_Flandres",
+    "Rottweiler",
+    "German_shepherd",
+    "Doberman",
+    "miniature_pinscher",
+    "Greater_Swiss_Mountain_dog",
+    "Bernese_mountain_dog",
+    "Appenzeller",
+    "EntleBucher",
+    "boxer",
+    "bull_mastiff",
+    "Tibetan_mastiff",
+    "French_bulldog",
+    "Great_Dane",
+    "Saint_Bernard",
+    "Eskimo_dog",
+    "malamute",
+    "Siberian_husky",
+    "affenpinscher",
+    "basenji",
+    "pug",
+    "Leonberg",
+    "Newfoundland",
+    "Great_Pyrenees",
+    "Samoyed",
+    "Pomeranian",
+    "chow",
+    "keeshond",
+    "Brabancon_griffon",
+    "Pembroke",
+    "Cardigan",
+    "toy_poodle",
+    "miniature_poodle",
+    "standard_poodle",
+    "Mexican_hairless",
+    "dingo",
+    "dhole",
+    "African_hunting_dog"
+  ],
+  "data_audit": {
+    "scanned": 20580,
+    "invalid": [],
+    "duplicates": [
+      {
+        "path": "n02086646-Blenheim_spaniel/n02086646_172.jpg",
+        "original": "n02085782-Japanese_spaniel/n02085782_186.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02086646-Blenheim_spaniel/n02086646_280.jpg",
+        "original": "n02085782-Japanese_spaniel/n02085782_313.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02086646-Blenheim_spaniel/n02086646_422.jpg",
+        "original": "n02086646-Blenheim_spaniel/n02086646_1445.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02086910-papillon/n02086910_103.jpg",
+        "original": "n02085782-Japanese_spaniel/n02085782_50.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02088466-bloodhound/n02088466_8078.jpg",
+        "original": "n02088466-bloodhound/n02088466_7015.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02088632-bluetick/n02088632_4584.jpg",
+        "original": "n02088632-bluetick/n02088632_4334.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02088632-bluetick/n02088632_600.jpg",
+        "original": "n02088632-bluetick/n02088632_4360.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02088632-bluetick/n02088632_982.jpg",
+        "original": "n02088632-bluetick/n02088632_819.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02089867-Walker_hound/n02089867_3177.jpg",
+        "original": "n02089867-Walker_hound/n02089867_3108.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02090379-redbone/n02090379_3300.jpg",
+        "original": "n02088466-bloodhound/n02088466_7462.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02090379-redbone/n02090379_855.jpg",
+        "original": "n02090379-redbone/n02090379_4667.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02091831-Saluki/n02091831_6323.jpg",
+        "original": "n02091831-Saluki/n02091831_13767.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02092002-Scottish_deerhound/n02092002_4745.jpg",
+        "original": "n02092002-Scottish_deerhound/n02092002_1767.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02092002-Scottish_deerhound/n02092002_5557.jpg",
+        "original": "n02092002-Scottish_deerhound/n02092002_5504.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02092002-Scottish_deerhound/n02092002_6503.jpg",
+        "original": "n02092002-Scottish_deerhound/n02092002_2448.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02093428-American_Staffordshire_terrier/n02093428_1378.jpg",
+        "original": "n02093256-Staffordshire_bullterrier/n02093256_5988.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02093428-American_Staffordshire_terrier/n02093428_5635.jpg",
+        "original": "n02093256-Staffordshire_bullterrier/n02093256_4090.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02093428-American_Staffordshire_terrier/n02093428_8454.jpg",
+        "original": "n02093256-Staffordshire_bullterrier/n02093256_6177.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02093647-Bedlington_terrier/n02093647_2687.jpg",
+        "original": "n02093647-Bedlington_terrier/n02093647_2626.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02093647-Bedlington_terrier/n02093647_3277.jpg",
+        "original": "n02093647-Bedlington_terrier/n02093647_1766.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02093647-Bedlington_terrier/n02093647_518.jpg",
+        "original": "n02093647-Bedlington_terrier/n02093647_2585.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02093859-Kerry_blue_terrier/n02093859_324.jpg",
+        "original": "n02093859-Kerry_blue_terrier/n02093859_3209.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02093991-Irish_terrier/n02093991_4670.jpg",
+        "original": "n02093991-Irish_terrier/n02093991_2923.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02094258-Norwich_terrier/n02094258_1408.jpg",
+        "original": "n02094114-Norfolk_terrier/n02094114_1696.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02094258-Norwich_terrier/n02094258_880.jpg",
+        "original": "n02094114-Norfolk_terrier/n02094114_1020.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095314-wire-haired_fox_terrier/n02095314_3227.jpg",
+        "original": "n02095314-wire-haired_fox_terrier/n02095314_3189.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02095314-wire-haired_fox_terrier/n02095314_80.jpg",
+        "original": "n02093991-Irish_terrier/n02093991_114.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095570-Lakeland_terrier/n02095570_3101.jpg",
+        "original": "n02095314-wire-haired_fox_terrier/n02095314_2754.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095570-Lakeland_terrier/n02095570_5404.jpg",
+        "original": "n02095314-wire-haired_fox_terrier/n02095314_2964.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095570-Lakeland_terrier/n02095570_6443.jpg",
+        "original": "n02095314-wire-haired_fox_terrier/n02095314_3509.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095889-Sealyham_terrier/n02095889_1582.jpg",
+        "original": "n02095570-Lakeland_terrier/n02095570_1575.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02095889-Sealyham_terrier/n02095889_2471.jpg",
+        "original": "n02095889-Sealyham_terrier/n02095889_2134.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02095889-Sealyham_terrier/n02095889_6458.jpg",
+        "original": "n02095889-Sealyham_terrier/n02095889_3354.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02097130-giant_schnauzer/n02097130_5576.jpg",
+        "original": "n02097130-giant_schnauzer/n02097130_4193.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02097209-standard_schnauzer/n02097209_583.jpg",
+        "original": "n02097047-miniature_schnauzer/n02097047_951.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02097209-standard_schnauzer/n02097209_585.jpg",
+        "original": "n02097130-giant_schnauzer/n02097130_857.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02097474-Tibetan_terrier/n02097474_7300.jpg",
+        "original": "n02086240-Shih-Tzu/n02086240_3921.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02097658-silky_terrier/n02097658_8018.jpg",
+        "original": "n02097658-silky_terrier/n02097658_4201.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02098105-soft-coated_wheaten_terrier/n02098105_2456.jpg",
+        "original": "n02097474-Tibetan_terrier/n02097474_4907.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02098105-soft-coated_wheaten_terrier/n02098105_2945.jpg",
+        "original": "n02098105-soft-coated_wheaten_terrier/n02098105_1090.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02098286-West_Highland_white_terrier/n02098286_830.jpg",
+        "original": "n02097298-Scotch_terrier/n02097298_2083.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02099429-curly-coated_retriever/n02099429_3513.jpg",
+        "original": "n02099429-curly-coated_retriever/n02099429_2263.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02101556-clumber/n02101556_5903.jpg",
+        "original": "n02101556-clumber/n02101556_5512.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02102040-English_springer/n02102040_639.jpg",
+        "original": "n02085782-Japanese_spaniel/n02085782_381.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02102177-Welsh_springer_spaniel/n02102177_2388.jpg",
+        "original": "n02102177-Welsh_springer_spaniel/n02102177_1999.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02102480-Sussex_spaniel/n02102480_3436.jpg",
+        "original": "n02102480-Sussex_spaniel/n02102480_2041.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02102973-Irish_water_spaniel/n02102973_1714.jpg",
+        "original": "n02102973-Irish_water_spaniel/n02102973_1615.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02102973-Irish_water_spaniel/n02102973_4469.jpg",
+        "original": "n02102973-Irish_water_spaniel/n02102973_2645.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02104365-schipperke/n02104365_5670.jpg",
+        "original": "n02104365-schipperke/n02104365_4190.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02104365-schipperke/n02104365_7953.jpg",
+        "original": "n02104365-schipperke/n02104365_5740.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02105056-groenendael/n02105056_2194.jpg",
+        "original": "n02104365-schipperke/n02104365_9552.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02105056-groenendael/n02105056_785.jpg",
+        "original": "n02105056-groenendael/n02105056_5700.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02105162-malinois/n02105162_6449.jpg",
+        "original": "n02105162-malinois/n02105162_2079.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02105251-briard/n02105251_7647.jpg",
+        "original": "n02091134-whippet/n02091134_16337.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_1031.jpg",
+        "original": "n02106030-collie/n02106030_2522.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_346.jpg",
+        "original": "n02106030-collie/n02106030_873.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_4107.jpg",
+        "original": "n02106030-collie/n02106030_10021.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_6084.jpg",
+        "original": "n02106030-collie/n02106030_14811.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_6512.jpg",
+        "original": "n02106030-collie/n02106030_15829.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02106166-Border_collie/n02106166_6710.jpg",
+        "original": "n02106030-collie/n02106030_16338.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02107908-Appenzeller/n02107908_3531.jpg",
+        "original": "n02107683-Bernese_mountain_dog/n02107683_5397.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02107908-Appenzeller/n02107908_47.jpg",
+        "original": "n02107683-Bernese_mountain_dog/n02107683_71.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02108000-EntleBucher/n02108000_331.jpg",
+        "original": "n02108000-EntleBucher/n02108000_2891.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02109525-Saint_Bernard/n02109525_7982.jpg",
+        "original": "n02109525-Saint_Bernard/n02109525_1314.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02110185-Siberian_husky/n02110185_1614.jpg",
+        "original": "n02109961-Eskimo_dog/n02109961_2317.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02110185-Siberian_husky/n02110185_4115.jpg",
+        "original": "n02109961-Eskimo_dog/n02109961_5924.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_2070.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_1882.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_2074.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_1833.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_2161.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_1202.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_2191.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_1379.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_420.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_2550.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_539.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_1568.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02112706-Brabancon_griffon/n02112706_866.jpg",
+        "original": "n02112706-Brabancon_griffon/n02112706_62.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113186-Cardigan/n02113186_11400.jpg",
+        "original": "n02113186-Cardigan/n02113186_1030.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113712-miniature_poodle/n02113712_1252.jpg",
+        "original": "n02113624-toy_poodle/n02113624_1804.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02113712-miniature_poodle/n02113712_1546.jpg",
+        "original": "n02113624-toy_poodle/n02113624_2244.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02113712-miniature_poodle/n02113712_1558.jpg",
+        "original": "n02113624-toy_poodle/n02113624_2258.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02113799-standard_poodle/n02113799_254.jpg",
+        "original": "n02113712-miniature_poodle/n02113712_230.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02113978-Mexican_hairless/n02113978_2572.jpg",
+        "original": "n02113978-Mexican_hairless/n02113978_1632.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113978-Mexican_hairless/n02113978_3474.jpg",
+        "original": "n02113978-Mexican_hairless/n02113978_1069.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113978-Mexican_hairless/n02113978_3832.jpg",
+        "original": "n02113978-Mexican_hairless/n02113978_2141.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113978-Mexican_hairless/n02113978_530.jpg",
+        "original": "n02113978-Mexican_hairless/n02113978_3178.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02113978-Mexican_hairless/n02113978_737.jpg",
+        "original": "n02113978-Mexican_hairless/n02113978_1323.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02115913-dhole/n02115913_2029.jpg",
+        "original": "n02115913-dhole/n02115913_1142.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02115913-dhole/n02115913_3270.jpg",
+        "original": "n02115913-dhole/n02115913_1552.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02115913-dhole/n02115913_4032.jpg",
+        "original": "n02115913-dhole/n02115913_262.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02115913-dhole/n02115913_564.jpg",
+        "original": "n02115913-dhole/n02115913_4117.jpg",
+        "conflict": false
+      },
+      {
+        "path": "n02115913-dhole/n02115913_739.jpg",
+        "original": "n02115641-dingo/n02115641_2440.jpg",
+        "conflict": true
+      },
+      {
+        "path": "n02115913-dhole/n02115913_750.jpg",
+        "original": "n02115913-dhole/n02115913_4119.jpg",
+        "conflict": false
+      }
+    ],
+    "conflicting_unique": 37
+  }
+}
